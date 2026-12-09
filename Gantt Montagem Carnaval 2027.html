@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gantt de Montagem – Carnaval 2027 (Saltur)</title>
+<meta name="claude:search" content="Gráfico de Gantt do cronograma de montagem das estruturas do Carnaval 2027 de Salvador (Saltur): palcos, postos operacionais, camarotes e containers por circuito. Barras coloridas por circuito entre 27/11/2026 e 03/02/2027.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--head:#f3f4f6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181c;--fg:#eee;--mut:#9aa0a6;--line:#2c2f35;--head:#20232a}}
+:root[data-theme="dark"]{--bg:#16181c;--fg:#eee;--mut:#9aa0a6;--line:#2c2f35;--head:#20232a}
+html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+h1{font-size:18px;margin:14px 14px 2px}
+p.s{margin:0 14px 10px;color:var(--mut)}
+.leg{display:flex;flex-wrap:wrap;gap:12px;margin:0 14px 10px}
+.leg span{display:flex;align-items:center;gap:5px}
+.leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.wrap{overflow-x:auto;max-width:100%;border-top:1px solid var(--line)}
+.row{display:flex;height:24px;border-bottom:1px solid var(--line)}
+.lab{position:sticky;left:0;z-index:2;flex:0 0 270px;background:var(--bg);padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--line)}
+.grp .lab{background:var(--head);font-weight:700}
+.grp{background:var(--head)}
+.trk{position:relative;flex:none}
+.bar{position:absolute;top:4px;height:16px;border-radius:4px;color:#fff;font-size:10px;line-height:16px;padding-left:4px;white-space:nowrap;overflow:hidden}
+.hd .trk{display:flex}
+.hd .m{border-left:1px solid var(--line);font-weight:700;padding:2px 4px;overflow:hidden}
+.dy{display:flex}
+.dy b{flex:none;text-align:center;font-size:9px;color:var(--mut);font-weight:400;line-height:24px}
+.dy b.f{color:var(--fg);font-weight:700}
+.vl{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed #d33;opacity:.7}
+</style>
+</head>
+<body>
+<h1>Cronograma de Montagem – Carnaval 2027</h1>
+<p class="s">Salvador · Saltur · período de montagem de cada estrutura (27/11/2026 a 03/02/2027)</p>
+<div class="leg" id="leg"></div>
+<div class="wrap"><div id="g"></div></div>
+<script>
+const W=12;
+const P=s=>{const[d,m]=s.split('/').map(Number);return Date.UTC(m>=11?2026:2027,m-1,d)/864e5};
+const G=[
+["Circuito Batatinha","#2563eb",[["Palco/Passarela Concurso de Fantasias – Praça Municipal","12/01","29/01"],["Palco Cruz Caída (Arena do Samba)","16/12","30/12"],["Palco Castro Alves","16/12","30/12"],["Posto Operacional – Praça Municipal","19/01","27/01"],["Posto Operacional – Praça Castro Alves","20/01","27/01"]]],
+["Circuito Osmar","#16a34a",[["Posto Operacional – Casa d’Itália","15/01","27/01"],["Posto Operacional – Praça da Piedade","16/01","27/01"],["Posto Operacional – Araújo Pinho","18/01","27/01"],["Posto Operacional – Vitória","17/01","27/01"],["Posto Operacional – Central Operações Saltur","16/01","27/01"],["Posto de Desarme – Canela","24/01","29/01"],["Fiscalização de Marcas – Campo Grande","13/01","28/01"]]],
+["Circuito Dodô","#ea580c",[["Posto Operacional – Farol da Barra","11/01","24/01"],["Posto Operacional – Ondina","11/01","24/01"],["Posto Operacional – Barra Center","12/01","24/01"],["Posto Operacional – Clube Espanhol","08/01","24/01"],["Posto Operacional – Codesal","08/01","24/01"],["Posto de Desarme – Av. Milton Santos","15/01","24/01"],["Fiscalização – Canteiro Central Centenário (Mercado Sissi)","12/01","24/01"],["Fiscalização – Av. Milton Santos (Praça do Camaleão)","15/01","24/01"],["Camarote do Prefeito","11/01","24/01"]]],
+["Operações Bairros","#9333ea",[["Posto Operacional – Nordeste","21/01","28/01"],["Posto Operacional – Pau da Lima (2 containers)","22/01","28/01"]]],
+["Palcos e Camarotes dos Bairros","#db2777",[["Palco Itapuã","04/01","17/01"],["Palco Boca do Rio","14/12","30/12"],["Palco do Rock (Coqueiral Piatã)","14/12","30/12"],["Palco Rio Vermelho","04/01","17/01"],["Palco Liberdade","05/01","17/01"],["Palco Plataforma","15/12","30/12"],["Palco Cajazeiras","05/01","19/01"],["Palco Periperi","07/01","19/01"],["Periperi – Camarote PCD","07/01","19/01"],["Cajazeiras – Camarote PCD","05/01","19/01"]]],
+["Estruturas Oficiais – Campo Grande","#0891b2",[["Observatório Racial","27/11","03/02"],["Arquibancadas populares","27/11","03/02"],["Centro de Imprensa","27/11","03/02"],["Estúdios de TV","27/11","03/02"],["Cabines de rádio","27/11","03/02"],["Camarote do Prefeito","27/11","03/02"],["Camarote do Governador","27/11","03/02"],["Camarote patrocinador","27/11","03/02"],["Camarote PCD","27/11","03/02"],["Camarote Vereadores","27/11","03/02"]]],
+["Outras Estruturas","#ca8a04",[["DJ Beco das Cores (Barra)","11/01","24/01"],["Palco Beats","11/01","24/01"],["Central de Vistorias – Parque de Exposições","09/01","16/01"],["Camarote Acessibilidade – Piedade","13/01","29/01"],["Camarote Acessibilidade – Ondina","18/01","31/01"],["Posto SPMJ – 2 containers Campo Grande","13/01","29/01"],["Posto SPMJ – 2 containers Sabino Silva","14/01","29/01"]]]
+];
+const S=P("27/11"),E=P("03/02"),N=E-S+1,TW=N*W;
+const MN=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+let h='';
+// header
+let mh='',dh='',cur=null,cnt=0,ms=[];
+for(let i=0;i<N;i++){const dt=new Date((S+i)*864e5),m=dt.getUTCMonth();if(m!==cur){ms.push([m,dt.getUTCFullYear(),0]);cur=m}ms[ms.length-1][2]++;
+dh+=`<b style="width:${W}px" class="${dt.getUTCDate()===1||dt.getUTCDate()%5===0?'f':''}">${dt.getUTCDate()%5===0||dt.getUTCDate()===1?dt.getUTCDate():''}</b>`}
+ms.forEach(([m,y,n])=>mh+=`<div class="m" style="width:${n*W}px">${MN[m]}/${y}</div>`);
+h+=`<div style="width:${270+TW}px"><div class="row hd" style="height:auto"><div class="lab">Estrutura</div><div class="trk" style="width:${TW}px;flex-direction:column"><div style="display:flex">${mh}</div><div class="dy">${dh}</div></div></div>`;
+const grid=`background-image:repeating-linear-gradient(to right,transparent 0,transparent ${W*7-1}px,var(--line) ${W*7-1}px,var(--line) ${W*7}px)`;
+const leg=[];
+G.forEach(([g,c,items])=>{leg.push(`<span><i style="background:${c}"></i>${g}</span>`);
+h+=`<div class="row grp"><div class="lab">${g}</div><div class="trk" style="width:${TW}px"></div></div>`;
+items.forEach(([n,a,b])=>{const s=P(a),e=P(b),d=e-s+1;
+h+=`<div class="row"><div class="lab" title="${n}">${n}</div><div class="trk" style="width:${TW}px;${grid}"><div class="bar" style="left:${(s-S)*W}px;width:${d*W}px;background:${c}" title="${a} a ${b} (${d} dias)">${d*W>70?a+' → '+b:''}</div></div></div>`})});
+h+='</div>';
+document.getElementById('g').innerHTML=h;
+document.getElementById('leg').innerHTML=leg.join('');
+</script>
+</body>
+</html>
